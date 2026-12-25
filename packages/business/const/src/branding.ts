@@ -2,10 +2,13 @@
 // if you want to use it in the commercial usage
 // please contact us for more information: hello@lobehub.com
 
-export const LOBE_CHAT_CLOUD = 'LobeHub Cloud';
+export const LOBE_CHAT_CLOUD = 'ViaGPT Cloud';
 
-export const BRANDING_NAME = 'LobeHub';
-export const BRANDING_LOGO_URL = '';
+// Annotated as `string` so white-label deployments can rename it freely:
+// a literal type would make every `BRANDING_NAME !== 'LobeHub'` check a
+// compile-time "no overlap" error after the rename (see isCustomBranding).
+export const BRANDING_NAME: string = 'ViaGPT';
+export const BRANDING_LOGO_URL = '/app-icons/icon-512x512.png';
 
 /**
  * Display name of the built-in default assistant (the inbox agent).
@@ -16,9 +19,9 @@ export const BRANDING_LOGO_URL = '';
  * `DEFAULT_INBOX_TITLE` and the i18n brand post-processor, so overriding this
  * one constant renames the assistant everywhere.
  */
-export const BRANDING_INBOX_TITLE = 'Lobe AI';
+export const BRANDING_INBOX_TITLE = 'ViaGPT AI';
 
-export const ORG_NAME = 'LobeHub';
+export const ORG_NAME = 'ViaGPT';
 
 export const BRANDING_URL = {
   help: undefined,

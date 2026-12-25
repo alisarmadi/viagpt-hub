@@ -6,7 +6,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { Manifest, manifestModule } from './manifest';
 
 // Mock external dependencies
-vi.mock('@/const/branding', () => ({
+vi.mock('@lobechat/business-const', () => ({
   BRANDING_LOGO_URL: 'https://example.com/logo.png',
 }));
 
@@ -148,7 +148,8 @@ describe('Manifest', () => {
         immutable: 'true',
         max_age: 31536000,
         sizes: '1280x676',
-        src: 'https://example.com/screenshot.png?v=1',
+        // BRANDING_LOGO_URL overrides every manifest image src (white-label behavior).
+        src: 'https://example.com/logo.png?v=1',
         type: 'image/png',
       });
     });
