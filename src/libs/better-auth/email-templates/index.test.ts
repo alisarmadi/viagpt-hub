@@ -55,10 +55,10 @@ describe('email templates', () => {
     },
   );
 
-  it.each(templates)("shows LobeHub's icon before the brand name, not an emoji", (template) => {
-    expect(template.html).toContain(
-      '<img src="https://hub-apac-1.lobeobjects.space/lobehub-desktop-icon.png"',
-    );
+  it.each(templates)('shows no broken brand icon before the brand name', (template) => {
+    // Under ViaGPT branding there is no hosted raster logo yet, so the brand
+    // mark degrades to name-only instead of shipping an unrenderable src.
+    expect(template.html).not.toContain('<img src');
     expect(template.html).not.toContain('🤯');
   });
 });

@@ -15,7 +15,9 @@ const LOBEHUB_ICON_URL = 'https://hub-apac-1.lobeobjects.space/lobehub-desktop-i
  */
 export const getEmailBrandMarkHtml = (logoUrl?: string) => {
   const src = logoUrl || (isCustomBranding ? BRANDING_LOGO_URL : LOBEHUB_ICON_URL);
-  if (!src) return '';
+  // Mail clients can only render absolute http(s) URLs — a relative or inline src would show as
+  // a broken image, so fall back to the name-only mark instead.
+  if (!src || !/^https?:\/\//.test(src)) return '';
 
   return `<img src="${src}" width="24" height="24" alt="" style="display: block; width: 24px; height: 24px; margin-right: 10px; border: 0; border-radius: 6px;">`;
 };
